@@ -507,7 +507,7 @@
 
       const pinBtn = document.getElementById('modal-pin-btn');
       const isPinned = pinnedIds.includes(item.id);
-      pinBtn.textContent = isPinned ? 'Bỏ ghim khỏi phiếu 45'' : 'Ghim vào phiếu tiết 45'';
+      pinBtn.textContent = isPinned ? "Bỏ ghim khỏi phiếu 45'" : "Ghim vào phiếu tiết 45'";
       pinBtn.onclick = () => {
         togglePin(item.id);
         openDetailModal(item.id);
@@ -585,14 +585,8 @@
       const text = pinnedIds.map((id, idx) => {
         const m = materials.find(x => x.id === id);
         if (!m) return '';
-        return `${idx + 1}. [${m.gradeLabel}] ${m.title} (${m.authorOrSource})
-- Trích dẫn: ${m.quoteOrExcerpt}
-- Kết nối KNTT: ${m.lessonLink}
-- Hoạt động 3-5 phút: ${m.classroomActivity}
-- Câu hỏi gợi mở: ${m.promptQuestion}`;
-      }).join('
-
-');
+        return `${idx + 1}. [${m.gradeLabel}] ${m.title} (${m.authorOrSource})\n- Trích dẫn: ${m.quoteOrExcerpt}\n- Kết nối KNTT: ${m.lessonLink}\n- Hoạt động 3-5 phút: ${m.classroomActivity}\n- Câu hỏi gợi mở: ${m.promptQuestion}`;
+      }).join('\n\n');
       navigator.clipboard.writeText(text).then(() => {
         alert('Đã sao chép toàn bộ tư liệu đã ghim vào bộ nhớ tạm để dán vào giáo án!');
       });
@@ -704,10 +698,8 @@
         } else if (ch === ',' && !inQuotes) {
           row.push(cur);
           cur = '';
-        } else if ((ch === '
-' || ch === '') && !inQuotes) {
-          if (ch === '' && next === '
-') i++;
+        } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
           row.push(cur);
           if (row.some(cell => cell.trim() !== '')) rows.push(row);
           row = [];
@@ -777,8 +769,7 @@
         updateSyncStatusText();
         renderCards();
       } catch (err) {
-        alert('Không thể tải dữ liệu từ Google Sheets. Hãy kiểm tra lại link CSV đã bật "Công bố lên web" chưa.
-Chi tiết: ' + err.message);
+        alert('Không thể tải dữ liệu từ Google Sheets. Hãy kiểm tra lại link CSV đã bật "Công bố lên web" chưa.\nChi tiết: ' + err.message);
         updateSyncStatusText();
       } finally {
         btn.disabled = false;
