@@ -19,7 +19,6 @@ TRIGGERED_BY = os.environ.get("TRIGGERED_BY", "schedule")
 
 HEADERS_DB = {
     "apikey": SUPABASE_SECRET_KEY,
-    "Authorization": f"Bearer {SUPABASE_SECRET_KEY}",
     "Content-Type": "application/json",
 }
 
