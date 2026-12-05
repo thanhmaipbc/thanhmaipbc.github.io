@@ -166,6 +166,7 @@ Nội dung trích xuất:
         print(f"Gemini error for '{raw_title}': {exc}")
         return None
 
+
 def upsert_material(item: MaterialSchema, source_url: str) -> bool:
     payload = {
         "slug": make_slug(item.title, source_url),
@@ -212,8 +213,9 @@ def main():
             src_name = src["name"]
             print(f"Đang quét nguồn: {src_name} ({src_url})")
 
-            feed = feedparser.parse(src_url)
-            entries = feed.entries[:5]  # Lấy tối đa 5 bài mới nhất mỗi nguồn để tiết kiệm quota
+            rss_resp = httpx.get(src_url, headers=HEADERS_HTTP, follow_redirects=True, timeout=15.0)
+            feed = feedparser.parse(rss_resp.text)
+            entries = feed.entries[:8]
 
             for entry in entries:
                 entry_title = entry.get("title", "").strip()
@@ -232,7 +234,6 @@ def main():
                         print(f"  + Đã lưu: {structured.title} [{structured.grade_label}]")
                 time.sleep(1.5)
 
-            # Cập nhật thời gian quét gần nhất của nguồn
             httpx.patch(
                 f"{SUPABASE_URL}/rest/v1/crawl_sources?id=eq.{src['id']}",
                 headers=HEADERS_DB,
