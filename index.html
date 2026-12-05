@@ -15,7 +15,6 @@
     .tab-active { background-color: #065f46; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
     .tab-inactive { color: #334155; background-color: transparent; }
     .tab-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
-    .flashcard-inner { transition: transform 0.5s; transform-style: preserve-3d; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -34,6 +33,9 @@
               <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
               <span id="sync-status">Đang kết nối kho dữ liệu...</span>
             </span>
+            <span id="admin-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 border border-purple-200">
+              Quản trị viên
+            </span>
           </div>
           <h1 class="text-lg sm:text-2xl font-bold text-slate-900 mt-1 font-serif-vn">
             Không Gian Giảng Dạy & Soạn Bài Ngữ Văn Lớp 6 – Lớp 9
@@ -42,17 +44,25 @@
 
         <!-- Global Actions -->
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="handleRefreshClick()" id="btn-sync" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
+          <!-- Admin-only buttons (Hidden by default for visitors) -->
+          <button onclick="handleRefreshClick()" id="btn-sync" class="hidden admin-only items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
             <svg id="sync-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
             <span id="btn-sync-label">Cập nhật dữ liệu</span>
           </button>
-          <button onclick="openConfigModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          <button onclick="openConfigModal()" id="btn-config" class="hidden admin-only items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-            <span class="hidden sm:inline">Cấu hình AI</span>
+            <span>Cấu hình AI</span>
           </button>
+
+          <!-- Public button for all teachers/visitors -->
           <button onclick="switchWorkspace('planner')" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">
             <span>Giáo án đang soạn</span>
             <span id="pinned-count" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold bg-amber-600 text-white rounded-full">0</span>
+          </button>
+
+          <!-- Admin Logout button (Only visible when logged in as admin) -->
+          <button onclick="adminLogout()" id="btn-logout" class="hidden admin-only items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50 border border-red-200 transition" title="Đăng xuất quyền quản trị">
+            Thoát Admin
           </button>
         </div>
       </div>
@@ -182,7 +192,6 @@
     <!-- WORKSPACE 2: KỸ NĂNG GIẢNG DẠY & TIPS DẠY VĂN HAY SINH ĐỘNG         -->
     <!-- =================================================================== -->
     <div id="workspace-tips" class="hidden space-y-6">
-      <!-- Hero Banner -->
       <div class="bg-gradient-to-r from-emerald-800 to-teal-700 rounded-2xl p-6 text-white shadow-md">
         <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-emerald-50 mb-2">
           Kinh nghiệm Giáo viên Dạy giỏi • Đổi mới phương pháp GDPT 2018
@@ -195,7 +204,6 @@
         </p>
       </div>
 
-      <!-- Tip Category Filters -->
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="filterTips('all')" class="tip-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white" data-tipcat="all">Tất cả bí quyết (8)</button>
         <button onclick="filterTips('khoidong')" class="tip-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50" data-tipcat="khoidong">Mở bài & Khởi động 3 phút</button>
@@ -204,15 +212,13 @@
         <button onclick="filterTips('thoigian')" class="tip-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50" data-tipcat="thoigian">Chống cháy giáo án 45'</button>
       </div>
 
-      <!-- Practical Teaching Tips Grid -->
       <div id="tips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
 
-      <!-- Live Teaching Articles & Literary Analysis from Supabase -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4 mb-4">
           <div>
             <h3 class="text-lg font-bold text-slate-900 font-serif-vn">Chuyên Đề Phân Tích & Bài Giảng Tuyển Chọn Từ Kho Dữ Liệu</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Các bài phân tích tác phẩm và dẫn chứng nghị luận được AI tổng hợp tự động</p>
+            <p class="text-xs text-slate-500 mt-0.5">Các bài phân tích tác phẩm và dẫn chứng nghị luận được tổng hợp tự động</p>
           </div>
           <button onclick="loadTeachingArticles()" class="text-xs font-semibold text-emerald-700 hover:underline">Tải chuyên đề mới nhất &rarr;</button>
         </div>
@@ -228,7 +234,7 @@
     <div id="workspace-planner" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- Left Column (7 cols): Lesson Plan Builder (Chuẩn CV 5512) -->
+        <!-- Left Column (7 cols): Lesson Plan Builder -->
         <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
             <div>
@@ -275,7 +281,6 @@
             </div>
           </div>
 
-          <!-- Pinned Materials Mini List inside Planner -->
           <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
             <div class="flex items-center justify-between mb-2">
               <p class="text-xs font-bold uppercase text-slate-600">Tư liệu đang ghim từ Kho học liệu</p>
@@ -301,7 +306,6 @@
 
         <!-- Right Column (5 cols): Interactive Flashcards & Quick Review Generator -->
         <section class="lg:col-span-5 space-y-6">
-          <!-- Flashcards Review Widget -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
             <div class="flex items-center justify-between gap-2 mb-3">
               <div>
@@ -317,7 +321,6 @@
               </select>
             </div>
 
-            <!-- Flashcard Display -->
             <div onclick="flipFlashcard()" id="flashcard-box" class="cursor-pointer min-h-[220px] rounded-xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-5 flex flex-col justify-between transition hover:border-indigo-400 select-none">
               <div class="flex items-center justify-between text-xs">
                 <span id="fc-badge" class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">Mặt trước: Câu hỏi ôn tập</span>
@@ -349,7 +352,6 @@
             </div>
           </div>
 
-          <!-- Quick Review Worksheet Generator -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Công cụ 3 • Phiếu bài tập cuối bài</span>
             <h3 class="text-lg font-bold text-slate-900 font-serif-vn">Tạo Nhanh Phiếu Ôn Tập 5 Câu Hỏi</h3>
@@ -378,7 +380,7 @@
 
   </main>
 
-  <!-- Detail Modal (Lazy-loads full_content on demand) -->
+  <!-- Detail Modal -->
   <div id="detail-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-xl p-6">
       <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
@@ -428,7 +430,35 @@
     </div>
   </div>
 
-  <!-- Config AI Crawler Modal -->
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-xl p-6">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">Đăng nhập Quản trị viên</h3>
+        <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="py-4 space-y-3 text-sm">
+        <p class="text-xs text-slate-500">
+          Sử dụng tài khoản Quản trị viên đã tạo trên Supabase Authentication để mở khóa công cụ cấu hình và kích hoạt AI Crawler.
+        </p>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Email quản trị</label>
+          <input required type="email" id="admin-email" placeholder="admin@example.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu</label>
+          <input required type="password" id="admin-password" placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium"></p>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="submit" id="btn-admin-submit" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700">Đăng nhập</button>
+          <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Config AI Crawler Modal (Admin Only) -->
   <div id="config-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl p-6">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -450,11 +480,17 @@
     </div>
   </div>
 
-  <!-- Footer -->
+  <!-- Footer with discrete Admin Login trigger -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <p>Hệ thống Học liệu Ngữ văn THCS (Lớp 6 – Lớp 9) • Định hướng Chương trình GDPT 2018</p>
-      <p>Dữ liệu đồng bộ tự động qua Supabase & Gemini AI</p>
+      <div class="flex items-center gap-3">
+        <span>Dữ liệu đồng bộ tự động qua Supabase & Gemini AI</span>
+        <button onclick="openAdminLoginModal()" id="footer-admin-link" class="text-slate-400 hover:text-slate-700 transition inline-flex items-center gap-1" title="Dành cho Quản trị viên">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <span>Quản trị</span>
+        </button>
+      </div>
     </div>
   </footer>
 
@@ -465,7 +501,7 @@
 
     const STORAGE_KEY_PINNED = 'hub_nguvan_pinned_items_v3';
     const STORAGE_KEY_EDGE_URL = 'hub_nguvan_edge_url_v2';
-    const STORAGE_KEY_DRAFT_LP = 'hub_nguvan_draft_lp_v1';
+    const STORAGE_KEY_ADMIN_TOKEN = 'hub_nguvan_admin_jwt_v1';
 
     let currentMaterials = [];
     let pinnedItems = JSON.parse(localStorage.getItem(STORAGE_KEY_PINNED)) || [];
@@ -473,6 +509,7 @@
     let currentPage = 1;
     let totalCount = 0;
     let searchDebounceTimer = null;
+    let adminAccessToken = localStorage.getItem(STORAGE_KEY_ADMIN_TOKEN) || null;
 
     // Flashcards state
     let flashcardsData = [];
@@ -480,6 +517,112 @@
     let isCardFlipped = false;
 
     const LIST_COLUMNS = 'id,title,grade,grade_label,category,category_label,topic,topic_label,author_or_source,summary,lesson_link';
+
+    // --- ROLE-BASED ACCESS CONTROL (ADMIN VS VISITOR) ---
+    function applyRoleUI(isAdmin) {
+      const adminEls = document.querySelectorAll('.admin-only');
+      const adminBadge = document.getElementById('admin-badge');
+      const footerAdminLink = document.getElementById('footer-admin-link');
+
+      if (isAdmin) {
+        adminEls.forEach(el => {
+          el.classList.remove('hidden');
+          el.classList.add('inline-flex');
+        });
+        adminBadge.classList.remove('hidden');
+        footerAdminLink.classList.add('hidden');
+      } else {
+        adminEls.forEach(el => {
+          el.classList.add('hidden');
+          el.classList.remove('inline-flex');
+        });
+        adminBadge.classList.add('hidden');
+        footerAdminLink.classList.remove('hidden');
+      }
+    }
+
+    async function verifyAdminSession() {
+      if (!adminAccessToken) {
+        applyRoleUI(false);
+        return false;
+      }
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${adminAccessToken}`
+          }
+        });
+        if (!resp.ok) {
+          adminAccessToken = null;
+          localStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
+          applyRoleUI(false);
+          return false;
+        }
+        applyRoleUI(true);
+        return true;
+      } catch (e) {
+        applyRoleUI(false);
+        return false;
+      }
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('admin-login-error').classList.add('hidden');
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const errEl = document.getElementById('admin-login-error');
+      const submitBtn = document.getElementById('btn-admin-submit');
+
+      errEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang xác thực...';
+
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.access_token) {
+          throw new Error(data.error_description || data.msg || 'Sai email hoặc mật khẩu quản trị.');
+        }
+        adminAccessToken = data.access_token;
+        localStorage.setItem(STORAGE_KEY_ADMIN_TOKEN, adminAccessToken);
+        applyRoleUI(true);
+        e.target.reset();
+        closeAdminLoginModal();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Đăng nhập';
+      }
+    }
+
+    function adminLogout() {
+      adminAccessToken = null;
+      localStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
+      applyRoleUI(false);
+    }
 
     // Curated Teaching Tips (Pillar 2)
     const TEACHING_TIPS = [
@@ -541,7 +684,6 @@
       }
     ];
 
-    // Switch between 3 main workspaces
     function switchWorkspace(name) {
       ['library', 'tips', 'planner'].forEach(ws => {
         document.getElementById(`workspace-${ws}`).classList.add('hidden');
@@ -621,7 +763,7 @@
       currentPage = page;
       const statusEl = document.getElementById('sync-status');
       const icon = document.getElementById('sync-icon');
-      icon.classList.add('animate-spin');
+      if (icon) icon.classList.add('animate-spin');
 
       const offset = (currentPage - 1) * PAGE_SIZE;
       const rangeEnd = offset + PAGE_SIZE - 1;
@@ -669,7 +811,7 @@
         statusEl.textContent = 'Lỗi kết nối Database';
         document.getElementById('cards-grid').innerHTML = `<div class="col-span-full bg-white rounded-xl border border-red-200 p-8 text-center text-red-600 text-sm">Không thể tải dữ liệu từ Supabase (${err.message}).</div>`;
       } finally {
-        icon.classList.remove('animate-spin');
+        if (icon) icon.classList.remove('animate-spin');
       }
     }
 
@@ -862,7 +1004,7 @@
         );
         const rows = await resp.json();
         if (!rows || rows.length === 0) {
-          container.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Chưa có chuyên đề nào. Hãy bấm "Cập nhật dữ liệu" để AI thu thập thêm bài viết mới.</p>`;
+          container.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Chưa có chuyên đề nào.</p>`;
           return;
         }
         container.innerHTML = rows.map(item => `
@@ -1141,11 +1283,16 @@
       });
     }
 
-    // --- REMOTE AI CRAWLER TRIGGER ---
+    // --- REMOTE AI CRAWLER TRIGGER (ADMIN ONLY) ---
     async function handleRefreshClick() {
+      if (!adminAccessToken) {
+        alert('Chỉ Quản trị viên mới có quyền kích hoạt cập nhật dữ liệu AI.');
+        return;
+      }
+
       const edgeUrl = localStorage.getItem(STORAGE_KEY_EDGE_URL);
       if (!edgeUrl) {
-        await fetchPage(1);
+        openConfigModal();
         return;
       }
 
@@ -1162,7 +1309,11 @@
       try {
         const triggerResp = await fetch(edgeUrl, {
           method: 'POST',
-          headers: { 'apikey': SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' },
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${adminAccessToken}`,
+            'Content-Type': 'application/json'
+          },
           body: JSON.stringify({ triggered_by: 'manual_button' })
         });
         if (!triggerResp.ok) throw new Error(`HTTP ${triggerResp.status}`);
@@ -1194,6 +1345,7 @@
     }
 
     function openConfigModal() {
+      if (!adminAccessToken) return;
       document.getElementById('edge-url-input').value = localStorage.getItem(STORAGE_KEY_EDGE_URL) || '';
       const modal = document.getElementById('config-modal');
       modal.classList.remove('hidden');
@@ -1214,6 +1366,7 @@
     }
 
     // Initialize
+    verifyAdminSession();
     updatePinnedUI();
     fetchPage(1);
   </script>
