@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hub Học Liệu Ngữ Văn & Thời Sự Liên Cấp (Lớp 1 - Lớp 9)</title>
+  <title>Kho Học Liệu Ngữ Văn & Văn Học Dân Gian Liên Cấp (Lớp 1 - Lớp 9)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,14 +24,14 @@
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
             Kết nối tri thức với cuộc sống • GDPT 2018
           </span>
-          <span id="db-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
-            Supabase Live DB
+            Supabase Scalable DB
           </span>
-          <span id="sync-status" class="text-xs text-slate-500">Đang kết nối cơ sở dữ liệu...</span>
+          <span id="sync-status" class="text-xs text-slate-500">Đang kết nối kho dữ liệu...</span>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 font-serif-vn">
-          Hub Học Liệu Ngữ Văn & Thời Sự (Lớp 1 – Lớp 9)
+          Kho Học Liệu Ngữ Văn, Cổ Tích & Thời Sự (Lớp 1 – Lớp 9)
         </h1>
       </div>
 
@@ -43,9 +43,6 @@
         <button onclick="openConfigModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
           <span>Cấu hình AI Crawler</span>
-        </button>
-        <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm">
-          <span>+ Thêm nhanh</span>
         </button>
         <button onclick="togglePinnedDrawer()" class="relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
           <span>Phiếu tiết 45'</span>
@@ -61,12 +58,14 @@
     <section class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-6">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div class="md:col-span-2">
-          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Tìm kiếm nhanh trong kho dữ liệu</label>
-          <input type="text" id="search-input" oninput="renderCards()" placeholder="Nhập tên tác phẩm, tác giả, từ khóa thời sự hoặc bài học lớp 6, 7, 8..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Tìm kiếm trên toàn bộ kho dữ liệu</label>
+          <div class="relative">
+            <input type="text" id="search-input" oninput="onSearchInput()" placeholder="Nhập tên tác phẩm, ca dao, cổ tích, ngụ ngôn, tác giả hoặc bài học..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Khối lớp liên thông</label>
-          <select id="filter-grade" onchange="renderCards()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <select id="filter-grade" onchange="resetAndQuery()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <option value="all">Tất cả (Lớp 1 - Lớp 9 & Thời sự)</option>
             <option value="1-5">Tiểu học (Lớp 1 - Lớp 5)</option>
             <option value="6">Ngữ văn Lớp 6</option>
@@ -78,11 +77,13 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Thể loại</label>
-          <select id="filter-category" onchange="renderCards()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <select id="filter-category" onchange="resetAndQuery()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <option value="all">Tất cả thể loại</option>
-            <option value="tho">Thơ ca & Ca dao</option>
-            <option value="truyen">Truyện & Ký</option>
-            <option value="nghiluan">Nghị luận & Thông tin</option>
+            <option value="tho">Thơ ca Việt Nam</option>
+            <option value="tucngu">Ca dao & Tục ngữ</option>
+            <option value="cotich">Truyện cổ tích & Ngụ ngôn</option>
+            <option value="truyen">Truyện & Ký văn học</option>
+            <option value="nghiluan">Bài giảng & Nghị luận</option>
             <option value="thoisu">Dẫn chứng Thời sự</option>
           </select>
         </div>
@@ -100,22 +101,35 @@
       </div>
     </section>
 
-    <!-- Stats Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <!-- Stats & Top Pagination Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       <p id="result-count" class="text-sm text-slate-600 font-medium">Đang tải dữ liệu từ Supabase...</p>
-      <div class="flex items-center gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-3 text-xs">
         <span id="last-crawl-note" class="text-slate-500"></span>
-        <button onclick="loadFromSupabase(true)" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">Nạp lại từ Database</button>
+        <button onclick="fetchPage(currentPage)" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">Làm mới trang</button>
       </div>
     </div>
 
     <!-- Cards Grid -->
     <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Bottom Pagination -->
+    <div id="pagination-bar" class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white px-4 py-3 rounded-xl border border-slate-200 shadow-sm">
+      <p id="page-info" class="text-xs text-slate-600">Trang 1 / 1</p>
+      <div class="flex items-center gap-2">
+        <button id="btn-prev" onclick="changePage(-1)" disabled class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">
+          &larr; Trang trước
+        </button>
+        <button id="btn-next" onclick="changePage(1)" disabled class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">
+          Trang sau &rarr;
+        </button>
+      </div>
+    </div>
   </main>
 
-  <!-- Detail Modal -->
+  <!-- Detail Modal (Lazy-loads full_content on demand) -->
   <div id="detail-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl p-6">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-xl p-6">
       <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
           <div id="modal-badges" class="flex flex-wrap gap-2 mb-2"></div>
@@ -126,12 +140,16 @@
       </div>
       <div class="space-y-4 py-4 text-sm text-slate-700">
         <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-          <p class="text-xs font-bold uppercase text-slate-500 mb-1">Trích dẫn / Nội dung cốt lõi</p>
-          <p id="modal-quote" class="italic text-slate-800 whitespace-pre-line"></p>
+          <p class="text-xs font-bold uppercase text-slate-500 mb-1">Trích dẫn / Câu chữ tiêu biểu</p>
+          <p id="modal-quote" class="italic text-slate-800 whitespace-pre-line font-serif-vn leading-relaxed"></p>
         </div>
         <div>
           <p class="font-bold text-slate-900 mb-1">Tóm tắt & Giá trị nội dung</p>
-          <p id="modal-summary"></p>
+          <p id="modal-summary" class="leading-relaxed"></p>
+        </div>
+        <div id="modal-full-wrap" class="hidden bg-white p-4 rounded-xl border border-slate-200">
+          <p class="text-xs font-bold uppercase text-indigo-700 mb-2">Toàn văn tác phẩm / Nội dung bài giảng chi tiết</p>
+          <div id="modal-full-content" class="text-slate-800 whitespace-pre-line leading-relaxed max-h-80 overflow-y-auto pr-2 font-serif-vn text-[15px]"></div>
         </div>
         <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200">
           <p class="font-bold text-emerald-900 mb-1">Kết nối bài dạy Kết nối tri thức (Lớp 6, 7, 8)</p>
@@ -166,10 +184,10 @@
         <button onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
       </div>
       <div class="py-4 space-y-3 text-sm text-slate-600">
-        <p>Hệ thống đang đọc dữ liệu trực tiếp từ <strong>Supabase Database</strong> (<code>oxgddihwsvswajvhplfv.supabase.co</code>).</p>
-        <p>Để nút <strong>Cập nhật dữ liệu</strong> kích hoạt AI đi cào tin mới ngay lập tức, hãy dán URL của <strong>Supabase Edge Function</strong> (<code>trigger-crawler</code>) vào ô dưới đây. Nếu để trống, nút bấm sẽ nạp lại dữ liệu mới nhất hiện có trong Database.</p>
+        <p>Hệ thống đang truy vấn phân trang trực tiếp trên <strong>Supabase Database</strong> (<code>oxgddihwsvswajvhplfv.supabase.co</code>).</p>
+        <p>Dán URL của <strong>Supabase Edge Function</strong> (<code>trigger-crawler</code>) vào ô bên dưới để nút <strong>Cập nhật dữ liệu</strong> tự động kích hoạt GitHub Actions đi cào tin mới.</p>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">URL Edge Function (Tùy chọn)</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">URL Edge Function</label>
           <input type="url" id="edge-url-input" placeholder="https://oxgddihwsvswajvhplfv.supabase.co/functions/v1/trigger-crawler" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
       </div>
@@ -177,84 +195,6 @@
         <button onclick="saveEdgeUrl()" class="px-4 py-2 rounded-lg text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700">Lưu cấu hình</button>
         <button onclick="closeConfigModal()" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Đóng</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Add New Material Modal (Local Quick Note) -->
-  <div id="add-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-xl p-6">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-bold text-slate-900">Thêm nhanh tư liệu trên trình duyệt</h3>
-        <button onclick="closeAddModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
-      </div>
-      <form onsubmit="handleAddMaterial(event)" class="py-4 space-y-3 text-sm">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Tên tác phẩm / Sự kiện thời sự *</label>
-          <input required type="text" id="add-title" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Khối lớp *</label>
-            <select id="add-grade" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
-              <option value="1-5">Tiểu học (Lớp 1 - 5)</option>
-              <option value="6">Ngữ văn Lớp 6</option>
-              <option value="7" selected>Ngữ văn Lớp 7</option>
-              <option value="8">Ngữ văn Lớp 8</option>
-              <option value="9">Ngữ văn Lớp 9</option>
-              <option value="news">Thời sự & Đời sống</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Thể loại *</label>
-            <select id="add-category" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
-              <option value="tho">Thơ ca & Ca dao</option>
-              <option value="truyen">Truyện & Ký</option>
-              <option value="nghiluan">Nghị luận & Thông tin</option>
-              <option value="thoisu">Dẫn chứng Thời sự</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Chủ đề *</label>
-            <select id="add-topic" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
-              <option value="giadinh">Gia đình & Cội nguồn</option>
-              <option value="thiennhien">Thiên nhiên & Môi trường</option>
-              <option value="quehuong">Quê hương & Lịch sử</option>
-              <option value="nhanai">Lòng nhân ái & Ứng xử</option>
-              <option value="kynangso">Kỹ năng số & Tương lai</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Tác giả / Nguồn tin *</label>
-            <input required type="text" id="add-author" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Trích dẫn thơ / Đoạn văn / Số liệu tiêu biểu</label>
-          <textarea id="add-quote" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Tóm tắt nội dung *</label>
-          <textarea required id="add-summary" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Liên kết bài học Kết nối tri thức (Lớp 6, 7, 8)</label>
-          <input type="text" id="add-lesson" placeholder="VD: Bài 3 - Tiếng nói của vạn vật (Ngữ văn 7)" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Gợi ý hoạt động Khởi động / Đóng vai (3 - 5 phút)</label>
-          <input type="text" id="add-activity" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Câu hỏi gợi mở cho học sinh</label>
-          <input type="text" id="add-question" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-          <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">Lưu vào danh sách</button>
-          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700">Hủy</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -283,100 +223,20 @@
   <script>
     const SUPABASE_URL = 'https://oxgddihwsvswajvhplfv.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_P1pMABAIqi4N0-u00l6JUw_XQ2f5kMs';
+    const PAGE_SIZE = 24;
 
-    const FALLBACK_MATERIALS = [
-      {
-        id: 'mat-1',
-        title: 'Hạt gạo làng ta',
-        grade: '1-5',
-        grade_label: 'Tiểu học (Lớp 5)',
-        category: 'tho',
-        category_label: 'Thơ ca & Ca dao',
-        topic: 'quehuong',
-        topic_label: 'Quê hương & Lịch sử',
-        author_or_source: 'Trần Đăng Khoa',
-        quote_or_excerpt: 'Hạt gạo làng ta / Có vị phù sa / Của sông Kinh Thầy / Có hương sen thơm / Trong hồ nước đầy / Có lời mẹ hát / Ngọt bùi đắng cay...',
-        summary: 'Bài thơ khắc họa quá trình làm ra hạt gạo vất vả của người nông dân giữa thiên nhiên khắc nghiệt và bom đạn chiến tranh, gửi gắm lòng biết ơn sâu sắc.',
-        lesson_link: 'Liên kết Ngữ văn 6 (Bài 4: Quê hương yêu dấu) & Ngữ văn 7 (Bài 2: Khúc nhạc tâm hồn)',
-        classroom_activity: 'Khởi động 3 phút: "Giải mã hạt gạo" - HS nghe 4 câu thơ đầu và đoán tên 3 yếu tố làm nên hạt gạo (thiên nhiên, mồ hôi mẹ, mưa bom).',
-        prompt_question: 'Từ hạt gạo quen thuộc ở lớp 5, em thấy hình ảnh quê hương trong thơ lớp 6-7 mở rộng thêm những vẻ đẹp nào?',
-        source_url: ''
-      },
-      {
-        id: 'mat-2',
-        title: 'Dế Mèn phiêu lưu ký (Bài học đường đời đầu tiên)',
-        grade: '6',
-        grade_label: 'Ngữ văn Lớp 6',
-        category: 'truyen',
-        category_label: 'Truyện & Ký',
-        topic: 'nhanai',
-        topic_label: 'Lòng nhân ái & Ứng xử',
-        author_or_source: 'Tô Hoài (Kết nối tri thức 6)',
-        quote_or_excerpt: 'Ở đời mà có thói hung hăng bậy bạ, có óc mà không biết nghĩ, sớm muộn rồi cũng mang vạ vào mình đấy.',
-        summary: 'Câu chuyện về sự kiêu căng của Dế Mèn dẫn đến cái chết thương tâm của Dế Choắt, từ đó Dế Mèn nhận ra bài học đầu tiên về cách đối nhân xử thế.',
-        lesson_link: 'Ngữ văn 6 - Bài 1: Tôi và các bạn (Kết nối tri thức với cuộc sống)',
-        classroom_activity: 'Đóng vai 4 phút: "Tòa án rừng xanh" - 1 HS đóng Dế Mèn tự bào chữa, 1 HS đóng chị Cốc chất vấn, cả lớp bình chọn lời xin lỗi chân thành nhất.',
-        prompt_question: 'Nếu được quay ngược thời gian trước khi trêu chị Cốc, Dế Mèn nên nói và làm gì để bảo vệ Dế Choắt?',
-        source_url: ''
-      },
-      {
-        id: 'mat-3',
-        title: 'Bức thư của thủ lĩnh da đỏ',
-        grade: '7',
-        grade_label: 'Ngữ văn Lớp 7',
-        category: 'nghiluan',
-        category_label: 'Nghị luận & Thông tin',
-        topic: 'thiennhien',
-        topic_label: 'Thiên nhiên & Môi trường',
-        author_or_source: 'Thủ lĩnh Xi-at-tơn (Kết nối tri thức 7)',
-        quote_or_excerpt: 'Đất là Mẹ. Điều gì xảy ra với đất đai tức là xảy ra với những đứa con của Đất.',
-        summary: 'Lời phúc đáp đầy cảm xúc trước đề nghị mua đất của Tổng thống Mỹ, khẳng định sự gắn bó thiêng liêng giữa con người và thiên nhiên.',
-        lesson_link: 'Ngữ văn 7 - Bài 3: Tiếng nói của vạn vật (Kết nối tri thức với cuộc sống)',
-        classroom_activity: 'Đóng vai 3 phút: "Phóng viên nhí phỏng vấn thủ lĩnh" - 1 HS làm phóng viên hỏi về lý do không thể bán đất, 1 HS nhập vai thủ lĩnh Xi-at-tơn trả lời.',
-        prompt_question: 'Vì sao thủ lĩnh Xi-at-tơn cho rằng không khí và nước không phải là hàng hóa để mua bán?',
-        source_url: ''
-      },
-      {
-        id: 'mat-4',
-        title: 'Lặng lẽ Sa Pa',
-        grade: '8',
-        grade_label: 'Ngữ văn Lớp 8',
-        category: 'truyen',
-        category_label: 'Truyện & Ký',
-        topic: 'quehuong',
-        topic_label: 'Quê hương & Lịch sử',
-        author_or_source: 'Nguyễn Thành Long (Kết nối tri thức 8)',
-        quote_or_excerpt: 'Khi ta làm việc, ta với công việc là đôi, sao gọi là một mình được? Huống chi việc của cháu gắn liền với việc của bao anh em, đồng chí dưới kia.',
-        summary: 'Cuộc gặp gỡ ngắn ngủi trên đỉnh Yên Sơn giúp ông họa sĩ và cô kỹ sư cảm nhận được vẻ đẹp của những người lao động thầm lặng cống hiến cho đất nước.',
-        lesson_link: 'Ngữ văn 8 - Chủ đề vẻ đẹp con người lao động & lý tưởng sống',
-        classroom_activity: 'Trò chơi 4 phút: "Trạm khí tượng 2600m" - HS ghép nhanh 4 đồ vật trong căn nhà anh thanh niên (bó hoa, giá sách, máy đo gió, làn trứng) với nét tính cách tương ứng.',
-        prompt_question: 'Điều gì giúp anh thanh niên vượt qua sự cô đơn trên đỉnh núi quanh năm mây mù?',
-        source_url: ''
-      }
-    ];
-
-    const STORAGE_KEY_LOCAL_CUSTOM = 'hub_nguvan_local_custom_v2';
-    const STORAGE_KEY_PINNED = 'hub_nguvan_pinned_v2';
+    const STORAGE_KEY_PINNED = 'hub_nguvan_pinned_items_v3';
     const STORAGE_KEY_EDGE_URL = 'hub_nguvan_edge_url_v2';
 
-    let dbMaterials = [];
-    let localCustomMaterials = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_CUSTOM)) || [];
-    let materials = [];
-    let pinnedIds = JSON.parse(localStorage.getItem(STORAGE_KEY_PINNED)) || [];
+    let currentMaterials = [];
+    let pinnedItems = JSON.parse(localStorage.getItem(STORAGE_KEY_PINNED)) || [];
     let currentTopic = 'all';
+    let currentPage = 1;
+    let totalCount = 0;
+    let searchDebounceTimer = null;
 
-    function rebuildCombinedMaterials() {
-      const seenTitles = new Set();
-      const merged = [];
-      [...localCustomMaterials, ...dbMaterials].forEach(item => {
-        const key = (item.title || '').toLowerCase().trim();
-        if (!seenTitles.has(key)) {
-          seenTitles.add(key);
-          merged.push(item);
-        }
-      });
-      materials = merged.length > 0 ? merged : FALLBACK_MATERIALS;
-    }
+    // Chỉ tải các cột nhẹ cho danh sách thẻ bên ngoài (tối ưu băng thông cho hàng vạn bản ghi)
+    const LIST_COLUMNS = 'id,title,grade,grade_label,category,category_label,topic,topic_label,author_or_source,summary,lesson_link';
 
     async function fetchLatestSyncLog() {
       try {
@@ -397,18 +257,49 @@
       }
     }
 
-    async function loadFromSupabase(showToast = false) {
+    function buildQueryParams() {
+      const params = new URLSearchParams();
+      params.set('select', LIST_COLUMNS);
+      params.set('order', 'updated_at.desc');
+
+      const grade = document.getElementById('filter-grade').value;
+      const category = document.getElementById('filter-category').value;
+      const search = document.getElementById('search-input').value.trim();
+
+      if (grade !== 'all') {
+        params.set('grade', `eq.${grade}`);
+      }
+      if (category !== 'all') {
+        params.set('category', `eq.${category}`);
+      }
+      if (currentTopic !== 'all') {
+        params.set('topic', `eq.${currentTopic}`);
+      }
+      if (search) {
+        const safe = search.replace(/[,()]/g, ' ');
+        params.set('or', `(title.ilike.*${safe}*,author_or_source.ilike.*${safe}*,summary.ilike.*${safe}*,lesson_link.ilike.*${safe}*)`);
+      }
+      return params.toString();
+    }
+
+    async function fetchPage(page = 1) {
+      currentPage = page;
       const statusEl = document.getElementById('sync-status');
       const icon = document.getElementById('sync-icon');
       icon.classList.add('animate-spin');
-      statusEl.textContent = 'Đang tải dữ liệu từ Supabase...';
+
+      const offset = (currentPage - 1) * PAGE_SIZE;
+      const rangeEnd = offset + PAGE_SIZE - 1;
+      const queryStr = buildQueryParams();
 
       try {
         const [matResp, latestLog] = await Promise.all([
-          fetch(`${SUPABASE_URL}/rest/v1/materials?select=*&order=updated_at.desc&limit=200`, {
+          fetch(`${SUPABASE_URL}/rest/v1/materials?${queryStr}`, {
             headers: {
               'apikey': SUPABASE_PUBLISHABLE_KEY,
-              'Content-Type': 'application/json'
+              'Content-Type': 'application/json',
+              'Range': `${offset}-${rangeEnd}`,
+              'Prefer': 'count=exact'
             }
           }),
           fetchLatestSyncLog()
@@ -418,13 +309,23 @@
           throw new Error(`HTTP ${matResp.status}`);
         }
 
+        const contentRange = matResp.headers.get('content-range');
+        if (contentRange && contentRange.includes('/')) {
+          const totalPart = contentRange.split('/')[1];
+          totalCount = totalPart === '*' ? 0 : parseInt(totalPart, 10);
+        }
+
         const rows = await matResp.json();
-        dbMaterials = Array.isArray(rows) ? rows : [];
-        rebuildCombinedMaterials();
+        currentMaterials = Array.isArray(rows) ? rows : [];
+        if (!totalCount && currentMaterials.length > 0) {
+          totalCount = currentMaterials.length;
+        }
+
         renderCards();
+        updatePaginationUI();
 
         const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-        statusEl.textContent = `Đã kết nối DB (${dbMaterials.length} bản ghi • ${nowStr})`;
+        statusEl.textContent = `Kho trực tuyến (${totalCount.toLocaleString('vi-VN')} học liệu • ${nowStr})`;
 
         const noteEl = document.getElementById('last-crawl-note');
         if (latestLog) {
@@ -434,26 +335,263 @@
             day: '2-digit',
             month: '2-digit'
           });
-          noteEl.textContent = `AI Crawler gần nhất (${logTime}): ${latestLog.note || latestLog.status}`;
-        }
-
-        if (showToast) {
-          statusEl.textContent = `Đã nạp mới ${dbMaterials.length} học liệu từ Database lúc ${nowStr}`;
+          noteEl.textContent = `Cập nhật AI (${logTime}): ${latestLog.note || latestLog.status}`;
         }
       } catch (err) {
-        console.error('Supabase fetch error:', err);
-        rebuildCombinedMaterials();
-        renderCards();
-        statusEl.textContent = 'Đang dùng bộ nhớ đệm (lỗi kết nối DB)';
+        console.error('Supabase query error:', err);
+        statusEl.textContent = 'Lỗi kết nối Database';
+        document.getElementById('cards-grid').innerHTML = `<div class="col-span-full bg-white rounded-xl border border-red-200 p-8 text-center text-red-600 text-sm">Không thể tải dữ liệu từ Supabase (${err.message}). Hãy kiểm tra kết nối mạng hoặc bấm Làm mới trang.</div>`;
       } finally {
         icon.classList.remove('animate-spin');
       }
     }
 
+    function updatePaginationUI() {
+      const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+      document.getElementById('result-count').textContent = `Tìm thấy ${totalCount.toLocaleString('vi-VN')} học liệu phù hợp (đang xem ${currentMaterials.length} thẻ)`;
+      document.getElementById('page-info').textContent = `Trang ${currentPage} / ${totalPages} (${PAGE_SIZE} học liệu/trang)`;
+
+      document.getElementById('btn-prev').disabled = currentPage <= 1;
+      document.getElementById('btn-next').disabled = currentPage >= totalPages;
+    }
+
+    function changePage(delta) {
+      const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        fetchPage(next);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function resetAndQuery() {
+      fetchPage(1);
+    }
+
+    function onSearchInput() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        fetchPage(1);
+      }, 350);
+    }
+
+    function setTopic(topic) {
+      currentTopic = topic;
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        if (btn.dataset.topic === topic) {
+          btn.className = 'topic-btn px-3 py-1 rounded-full text-xs font-medium bg-emerald-600 text-white';
+        } else {
+          btn.className = 'topic-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+      fetchPage(1);
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cards-grid');
+      if (currentMaterials.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-slate-200 p-10 text-center text-slate-500">Chưa có học liệu nào khớp với điều kiện lọc hiện tại.</div>`;
+        return;
+      }
+
+      grid.innerHTML = currentMaterials.map(item => {
+        const isPinned = pinnedItems.some(p => p.id === item.id);
+        return `
+          <article class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${item.grade_label || 'Ngữ văn THCS'}</span>
+                <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700">${item.category_label || 'Tư liệu'}</span>
+                <span class="px-2 py-0.5 rounded text-xs font-medium bg-indigo-50 text-indigo-700">${item.topic_label || 'Đời sống'}</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 font-serif-vn leading-snug">${item.title}</h3>
+              <p class="text-xs text-slate-500 mt-1">${item.author_or_source || ''}</p>
+              <p class="text-sm text-slate-600 mt-3 line-clamp-3">${item.summary || ''}</p>
+              <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-emerald-800 bg-emerald-50/60 p-2.5 rounded-lg">
+                <strong>Kết nối KNTT:</strong> ${item.lesson_link || 'Kết nối tri thức với cuộc sống'}
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
+              <button onclick="openDetailModal('${item.id}')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                Xem toàn văn & Kịch bản &rarr;
+              </button>
+              <button onclick="togglePinById('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${isPinned ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                ${isPinned ? 'Đã ghim' : '+ Ghim'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function openDetailModal(id) {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('modal-title').textContent = 'Đang tải chi tiết tác phẩm...';
+      document.getElementById('modal-author').textContent = '';
+      document.getElementById('modal-quote').textContent = '';
+      document.getElementById('modal-summary').textContent = '';
+      document.getElementById('modal-lesson').textContent = '';
+      document.getElementById('modal-activity').textContent = '';
+      document.getElementById('modal-question').textContent = '';
+      document.getElementById('modal-full-wrap').classList.add('hidden');
+      document.getElementById('modal-source-wrap').classList.add('hidden');
+
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/rest/v1/materials?id=eq.${id}&select=*`, {
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Content-Type': 'application/json'
+          }
+        });
+        const rows = await resp.json();
+        const item = rows && rows[0];
+        if (!item) return;
+
+        document.getElementById('modal-badges').innerHTML = `
+          <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">${item.grade_label}</span>
+          <span class="px-2.5 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700">${item.category_label}</span>
+          <span class="px-2.5 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-800">${item.topic_label}</span>
+        `;
+        document.getElementById('modal-title').textContent = item.title;
+        document.getElementById('modal-author').textContent = item.author_or_source;
+        document.getElementById('modal-quote').textContent = item.quote_or_excerpt || 'Đang cập nhật trích dẫn.';
+        document.getElementById('modal-summary').textContent = item.summary;
+        document.getElementById('modal-lesson').textContent = item.lesson_link;
+        document.getElementById('modal-activity').textContent = item.classroom_activity;
+        document.getElementById('modal-question').textContent = item.prompt_question;
+
+        if (item.full_content && item.full_content.trim().length > 0) {
+          document.getElementById('modal-full-content').textContent = item.full_content;
+          document.getElementById('modal-full-wrap').classList.remove('hidden');
+        }
+
+        if (item.source_url) {
+          document.getElementById('modal-source-link').href = item.source_url;
+          document.getElementById('modal-source-wrap').classList.remove('hidden');
+        }
+
+        const pinBtn = document.getElementById('modal-pin-btn');
+        const isPinned = pinnedItems.some(p => p.id === item.id);
+        pinBtn.textContent = isPinned ? "Bỏ ghim khỏi phiếu 45'" : "Ghim vào phiếu tiết 45'";
+        pinBtn.onclick = () => {
+          togglePinObject(item);
+          openDetailModal(item.id);
+        };
+      } catch (e) {
+        document.getElementById('modal-title').textContent = 'Không tải được chi tiết tác phẩm.';
+      }
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function togglePinById(id) {
+      const existing = pinnedItems.find(p => p.id === id);
+      if (existing) {
+        pinnedItems = pinnedItems.filter(p => p.id !== id);
+        localStorage.setItem(STORAGE_KEY_PINNED, JSON.stringify(pinnedItems));
+        updatePinnedUI();
+        renderCards();
+        return;
+      }
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/rest/v1/materials?id=eq.${id}&select=*`, {
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Content-Type': 'application/json'
+          }
+        });
+        const rows = await resp.json();
+        if (rows && rows[0]) {
+          togglePinObject(rows[0]);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function togglePinObject(item) {
+      const exists = pinnedItems.some(p => p.id === item.id);
+      if (exists) {
+        pinnedItems = pinnedItems.filter(p => p.id !== item.id);
+      } else {
+        pinnedItems.push({
+          id: item.id,
+          title: item.title,
+          grade_label: item.grade_label,
+          author_or_source: item.author_or_source,
+          quote_or_excerpt: item.quote_or_excerpt || '',
+          lesson_link: item.lesson_link || '',
+          classroom_activity: item.classroom_activity || '',
+          prompt_question: item.prompt_question || ''
+        });
+      }
+      localStorage.setItem(STORAGE_KEY_PINNED, JSON.stringify(pinnedItems));
+      updatePinnedUI();
+      renderCards();
+    }
+
+    function updatePinnedUI() {
+      document.getElementById('pinned-count').textContent = pinnedItems.length;
+      const list = document.getElementById('pinned-list');
+      if (pinnedItems.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">Chưa có tư liệu nào được ghim. Hãy bấm "+ Ghim" ở các thẻ bài học để gom dẫn chứng cho tiết dạy.</p>`;
+        return;
+      }
+      list.innerHTML = pinnedItems.map(item => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold text-slate-900">${item.title}</p>
+            <button onclick="togglePinObject({id: '${item.id}'})" class="text-xs text-red-600 hover:underline">Gỡ</button>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">${item.grade_label} • ${item.author_or_source}</p>
+          <p class="text-xs text-slate-700 mt-2"><strong>Hoạt động 3-5':</strong> ${item.classroom_activity}</p>
+        </div>
+      `).join('');
+    }
+
+    function togglePinnedDrawer() {
+      const drawer = document.getElementById('pinned-drawer');
+      if (drawer.classList.contains('hidden')) {
+        updatePinnedUI();
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    function clearPinned() {
+      pinnedItems = [];
+      localStorage.setItem(STORAGE_KEY_PINNED, JSON.stringify(pinnedItems));
+      updatePinnedUI();
+      renderCards();
+    }
+
+    function copyPinnedToClipboard() {
+      if (pinnedItems.length === 0) {
+        alert('Chưa có tư liệu nào được ghim.');
+        return;
+      }
+      const text = pinnedItems.map((m, idx) =>
+        `${idx + 1}. [${m.grade_label}] ${m.title} (${m.author_or_source})\n- Trích dẫn: ${m.quote_or_excerpt}\n- Kết nối KNTT: ${m.lesson_link}\n- Hoạt động 3-5 phút: ${m.classroom_activity}\n- Câu hỏi gợi mở: ${m.prompt_question}`
+      ).join('\n\n');
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Đã sao chép toàn bộ tư liệu đã ghim vào bộ nhớ tạm để dán vào giáo án!');
+      });
+    }
+
     async function handleRefreshClick() {
       const edgeUrl = localStorage.getItem(STORAGE_KEY_EDGE_URL);
       if (!edgeUrl) {
-        await loadFromSupabase(true);
+        await fetchPage(1);
         return;
       }
 
@@ -481,13 +619,13 @@
         }
 
         let attempts = 0;
-        const maxAttempts = 12; // Theo dõi tối đa 60 giây
+        const maxAttempts = 12;
         const pollTimer = setInterval(async () => {
           attempts++;
           const log = await fetchLatestSyncLog();
           if (log && log.status === 'success' && attempts >= 2) {
             clearInterval(pollTimer);
-            await loadFromSupabase(true);
+            await fetchPage(1);
             btn.disabled = false;
             label.textContent = 'Cập nhật dữ liệu';
           } else if (log && log.status === 'failed') {
@@ -498,264 +636,19 @@
             label.textContent = 'Cập nhật dữ liệu';
           } else if (attempts >= maxAttempts) {
             clearInterval(pollTimer);
-            await loadFromSupabase(true);
+            await fetchPage(1);
             btn.disabled = false;
             label.textContent = 'Cập nhật dữ liệu';
           } else {
-            statusEl.textContent = `AI đang phân tích tin mới (${attempts * 5}s)...`;
+            statusEl.textContent = `AI đang phân tích học liệu mới (${attempts * 5}s)...`;
           }
         }, 5000);
       } catch (err) {
         alert('Không thể kích hoạt Edge Function. Đang nạp dữ liệu hiện có trong Database.\nChi tiết: ' + err.message);
-        await loadFromSupabase(true);
+        await fetchPage(1);
         btn.disabled = false;
         label.textContent = 'Cập nhật dữ liệu';
       }
-    }
-
-    function setTopic(topic) {
-      currentTopic = topic;
-      document.querySelectorAll('.topic-btn').forEach(btn => {
-        if (btn.dataset.topic === topic) {
-          btn.className = 'topic-btn px-3 py-1 rounded-full text-xs font-medium bg-emerald-600 text-white';
-        } else {
-          btn.className = 'topic-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200';
-        }
-      });
-      renderCards();
-    }
-
-    function renderCards() {
-      const search = document.getElementById('search-input').value.toLowerCase().trim();
-      const grade = document.getElementById('filter-grade').value;
-      const category = document.getElementById('filter-category').value;
-
-      const filtered = materials.filter(item => {
-        const matchGrade = grade === 'all' || item.grade === grade;
-        const matchCategory = category === 'all' || item.category === category;
-        const matchTopic = currentTopic === 'all' || item.topic === currentTopic;
-        const matchSearch = !search ||
-          (item.title || '').toLowerCase().includes(search) ||
-          (item.author_or_source || '').toLowerCase().includes(search) ||
-          (item.summary || '').toLowerCase().includes(search) ||
-          (item.lesson_link || '').toLowerCase().includes(search);
-        return matchGrade && matchCategory && matchTopic && matchSearch;
-      });
-
-      document.getElementById('result-count').textContent = `Hiển thị ${filtered.length} / ${materials.length} học liệu trong kho`;
-
-      const grid = document.getElementById('cards-grid');
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-slate-200 p-10 text-center text-slate-500">Không tìm thấy học liệu phù hợp với bộ lọc hiện tại. Thầy/cô hãy thử chọn "Tất cả" hoặc đổi từ khóa tìm kiếm.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(item => {
-        const isPinned = pinnedIds.includes(item.id);
-        return `
-          <article class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
-                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${item.grade_label || 'Ngữ văn THCS'}</span>
-                <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700">${item.category_label || 'Tư liệu'}</span>
-                <span class="px-2 py-0.5 rounded text-xs font-medium bg-indigo-50 text-indigo-700">${item.topic_label || 'Đời sống'}</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 font-serif-vn leading-snug">${item.title}</h3>
-              <p class="text-xs text-slate-500 mt-1">${item.author_or_source || ''}</p>
-              <p class="text-sm text-slate-600 mt-3 line-clamp-3">${item.summary || ''}</p>
-              <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-emerald-800 bg-emerald-50/60 p-2.5 rounded-lg">
-                <strong>Kết nối KNTT:</strong> ${item.lesson_link || 'Kết nối tri thức với cuộc sống'}
-              </div>
-            </div>
-            <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
-              <button onclick="openDetailModal('${item.id}')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
-                Xem kịch bản 45' &rarr;
-              </button>
-              <button onclick="togglePin('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${isPinned ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
-                ${isPinned ? 'Đã ghim' : '+ Ghim'}
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function openDetailModal(id) {
-      const item = materials.find(m => m.id === id);
-      if (!item) return;
-      document.getElementById('modal-badges').innerHTML = `
-        <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">${item.grade_label}</span>
-        <span class="px-2.5 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700">${item.category_label}</span>
-        <span class="px-2.5 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-800">${item.topic_label}</span>
-      `;
-      document.getElementById('modal-title').textContent = item.title;
-      document.getElementById('modal-author').textContent = item.author_or_source;
-      document.getElementById('modal-quote').textContent = item.quote_or_excerpt || 'Đang cập nhật trích dẫn.';
-      document.getElementById('modal-summary').textContent = item.summary;
-      document.getElementById('modal-lesson').textContent = item.lesson_link;
-      document.getElementById('modal-activity').textContent = item.classroom_activity;
-      document.getElementById('modal-question').textContent = item.prompt_question;
-
-      const sourceWrap = document.getElementById('modal-source-wrap');
-      const sourceLink = document.getElementById('modal-source-link');
-      if (item.source_url) {
-        sourceLink.href = item.source_url;
-        sourceWrap.classList.remove('hidden');
-      } else {
-        sourceWrap.classList.add('hidden');
-      }
-
-      const pinBtn = document.getElementById('modal-pin-btn');
-      const isPinned = pinnedIds.includes(item.id);
-      pinBtn.textContent = isPinned ? "Bỏ ghim khỏi phiếu 45'" : "Ghim vào phiếu tiết 45'";
-      pinBtn.onclick = () => {
-        togglePin(item.id);
-        openDetailModal(item.id);
-      };
-
-      const modal = document.getElementById('detail-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeDetailModal() {
-      const modal = document.getElementById('detail-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function togglePin(id) {
-      if (pinnedIds.includes(id)) {
-        pinnedIds = pinnedIds.filter(item => item !== id);
-      } else {
-        pinnedIds.push(id);
-      }
-      localStorage.setItem(STORAGE_KEY_PINNED, JSON.stringify(pinnedIds));
-      updatePinnedUI();
-      renderCards();
-    }
-
-    function updatePinnedUI() {
-      document.getElementById('pinned-count').textContent = pinnedIds.length;
-      const list = document.getElementById('pinned-list');
-      if (pinnedIds.length === 0) {
-        list.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">Chưa có tư liệu nào được ghim. Hãy bấm "+ Ghim" ở các thẻ bài học để gom dẫn chứng cho tiết dạy.</p>`;
-        return;
-      }
-      list.innerHTML = pinnedIds.map(id => {
-        const item = materials.find(m => m.id === id);
-        if (!item) return '';
-        return `
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-            <div class="flex items-start justify-between gap-2">
-              <p class="text-sm font-bold text-slate-900">${item.title}</p>
-              <button onclick="togglePin('${item.id}')" class="text-xs text-red-600 hover:underline">Gỡ</button>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">${item.grade_label} • ${item.author_or_source}</p>
-            <p class="text-xs text-slate-700 mt-2"><strong>Hoạt động 3-5':</strong> ${item.classroom_activity}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function togglePinnedDrawer() {
-      const drawer = document.getElementById('pinned-drawer');
-      if (drawer.classList.contains('hidden')) {
-        updatePinnedUI();
-        drawer.classList.remove('hidden');
-        drawer.classList.add('flex');
-      } else {
-        drawer.classList.add('hidden');
-        drawer.classList.remove('flex');
-      }
-    }
-
-    function clearPinned() {
-      pinnedIds = [];
-      localStorage.setItem(STORAGE_KEY_PINNED, JSON.stringify(pinnedIds));
-      updatePinnedUI();
-      renderCards();
-    }
-
-    function copyPinnedToClipboard() {
-      if (pinnedIds.length === 0) {
-        alert('Chưa có tư liệu nào được ghim.');
-        return;
-      }
-      const text = pinnedIds.map((id, idx) => {
-        const m = materials.find(x => x.id === id);
-        if (!m) return '';
-        return `${idx + 1}. [${m.grade_label}] ${m.title} (${m.author_or_source})\n- Trích dẫn: ${m.quote_or_excerpt}\n- Kết nối KNTT: ${m.lesson_link}\n- Hoạt động 3-5 phút: ${m.classroom_activity}\n- Câu hỏi gợi mở: ${m.prompt_question}`;
-      }).join('\n\n');
-      navigator.clipboard.writeText(text).then(() => {
-        alert('Đã sao chép toàn bộ tư liệu đã ghim vào bộ nhớ tạm để dán vào giáo án!');
-      });
-    }
-
-    function openAddModal() {
-      const modal = document.getElementById('add-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeAddModal() {
-      const modal = document.getElementById('add-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function handleAddMaterial(e) {
-      e.preventDefault();
-      const gradeMap = {
-        '1-5': 'Tiểu học (Lớp 1 - 5)',
-        '6': 'Ngữ văn Lớp 6',
-        '7': 'Ngữ văn Lớp 7',
-        '8': 'Ngữ văn Lớp 8',
-        '9': 'Ngữ văn Lớp 9',
-        'news': 'Thời sự & Đời sống'
-      };
-      const catMap = {
-        'tho': 'Thơ ca & Ca dao',
-        'truyen': 'Truyện & Ký',
-        'nghiluan': 'Nghị luận & Thông tin',
-        'thoisu': 'Dẫn chứng Thời sự'
-      };
-      const topicMap = {
-        'giadinh': 'Gia đình & Cội nguồn',
-        'thiennhien': 'Thiên nhiên & Môi trường',
-        'quehuong': 'Quê hương & Lịch sử',
-        'nhanai': 'Lòng nhân ái & Ứng xử',
-        'kynangso': 'Kỹ năng số & Tương lai'
-      };
-
-      const grade = document.getElementById('add-grade').value;
-      const category = document.getElementById('add-category').value;
-      const topic = document.getElementById('add-topic').value;
-
-      const newItem = {
-        id: 'custom-' + Date.now(),
-        title: document.getElementById('add-title').value.trim(),
-        grade,
-        grade_label: gradeMap[grade],
-        category,
-        category_label: catMap[category],
-        topic,
-        topic_label: topicMap[topic],
-        author_or_source: document.getElementById('add-author').value.trim(),
-        quote_or_excerpt: document.getElementById('add-quote').value.trim(),
-        summary: document.getElementById('add-summary').value.trim(),
-        lesson_link: document.getElementById('add-lesson').value.trim() || 'Liên kết chương trình Ngữ văn THCS',
-        classroom_activity: document.getElementById('add-activity').value.trim() || 'Thảo luận nhóm nhanh 3 phút theo cặp đôi.',
-        prompt_question: document.getElementById('add-question').value.trim() || 'Em rút ra thông điệp gì từ dẫn chứng trên?',
-        source_url: ''
-      };
-
-      localCustomMaterials.unshift(newItem);
-      localStorage.setItem(STORAGE_KEY_LOCAL_CUSTOM, JSON.stringify(localCustomMaterials));
-      rebuildCombinedMaterials();
-      e.target.reset();
-      closeAddModal();
-      renderCards();
     }
 
     function openConfigModal() {
@@ -782,7 +675,7 @@
     }
 
     updatePinnedUI();
-    loadFromSupabase(false);
+    fetchPage(1);
   </script>
 </body>
 </html>
