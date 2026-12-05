@@ -149,7 +149,7 @@ Tiêu đề gốc: {raw_title}
 Nội dung trích xuất:
 {raw_text}
 """
-try:
+    try:
         response = gemini_client.models.generate_content(
             model="gemini-3.5-flash-lite",
             contents=prompt,
@@ -165,7 +165,6 @@ try:
     except Exception as exc:
         print(f"Gemini error for '{raw_title}': {exc}")
         return None
-
 
 def upsert_material(item: MaterialSchema, source_url: str) -> bool:
     payload = {
